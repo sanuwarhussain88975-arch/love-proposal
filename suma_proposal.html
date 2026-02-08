@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Suma ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        background: linear-gradient(135deg, #ff5f6d, #ffc371);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+    }
+
+    .card {
+        background: white;
+        padding: 30px;
+        border-radius: 25px;
+        text-align: center;
+        width: 320px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        position: relative;
+        z-index: 2;
+    }
+
+    h1 { color: #ff3366; }
+
+    .btn {
+        padding: 12px 26px;
+        font-size: 18px;
+        border-radius: 30px;
+        border: none;
+        cursor: pointer;
+    }
+
+    #yes {
+        background: #ff3366;
+        color: white;
+        margin-top: 20px;
+    }
+
+    #no {
+        background: #ccc;
+        position: fixed;   /* 🔥 IMPORTANT */
+        left: 60%;
+        top: 60%;
+        z-index: 9999;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Dear Suma ❤️</h1>
+    <p>
+        Tum meri life ka sabse  
+        beautiful part ho 💖
+    </p>
+    <h2>Will you be mine forever? 💍</h2>
+
+    <button id="yes" class="btn" onclick="yesClick()">Yes 💖</button>
+</div>
+
+<button id="no" class="btn">No 😅</button>
+
+<script>
+    const noBtn = document.getElementById("no");
+
+    function moveNo() {
+        const padding = 80;
+        const x = Math.random() * (window.innerWidth - padding);
+        const y = Math.random() * (window.innerHeight - padding);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+
+    // PC + Mobile + Keyboard sab cover
+    ["mouseover", "mousedown", "touchstart", "focus"].forEach(evt => {
+        noBtn.addEventListener(evt, moveNo);
+    });
+
+    function yesClick() {
+        document.body.innerHTML = `
+        <div style="
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+            background:black;
+            color:white;
+            text-align:center;
+            font-size:30px;">
+            💖 I Love You Suma 💖<br><br>
+            You are mine forever 😘
+        </div>`;
+    }
+</script>
+
+</body>
+</html>
